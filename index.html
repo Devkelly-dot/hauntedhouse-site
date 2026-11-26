@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Haunted House</title>
+  <meta name="description" content="Haunted House: build a deck of horror guests, invite them into your house, and scare your way through 25 nights.">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <img class="leaner left pixel" id="leaner-left" alt="" style="top: 22vh">
+    <img class="leaner right pixel" id="leaner-right" alt="" style="top: 58vh">
+
+    <div class="title-wrap">
+      <img class="kitty-sitter pixel" src="assets/characters/miss_kitty.gif" alt="Miss Kitty">
+      <h1 class="title">Haunted<br>House</h1>
+    </div>
+
+    <div class="hud" aria-hidden="true">
+      <span class="pill">🌙 <span class="round">25/25</span></span>
+      <span class="pill">👻 <span class="scare">60</span></span>
+      <span class="pill">💰 <span class="money">$30</span></span>
+      <span class="pill"><span class="stars">★★★★</span></span>
+      <span class="pill">⚠️ <span class="danger">●○○</span></span>
+    </div>
+
+    <p class="tagline">
+      Build a deck of horror guests, invite them into your house one at a time,
+      and scare up enough to survive 25 nights. Too much danger and the night's a bust.
+    </p>
+
+    <div class="house-stage">
+      <div class="house" id="house">
+        <img class="house-art pixel" src="assets/house.png" alt="A full haunted house of guests">
+      </div>
+    </div>
+
+    <nav class="buttons">
+      <a class="persona primary" href="support.html"><span>Support</span></a>
+      <a class="persona" href="privacy.html"><span>Privacy Policy</span></a>
+      <a class="persona disabled" aria-disabled="true"><span>App Store: soon</span></a>
+    </nav>
+
+    <footer>
+      © 2026 Devin Kelly · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a>
+    </footer>
+  </main>
+
+  <script>
+    // The house is 144x240 art with 24px tiles; guests (16x16) stand on the path tiles,
+    // 3px below each tile's center, just like in the game (scripts/house_path.gd).
+    const TILE = 24, W = 144, H = 240;
+    const path = [];
+    for (let col = 2; col <= 4; col++) path.push([col, 1]);
+    for (let row = 2; row <= 8; row++) for (let col = 1; col <= 4; col++) path.push([col, row]);
+
+    const cast = [
+      "slasher", "patron", "witch", "zombie", "maniac", "skeleton", "cultist", "bat",
+      "lovers", "onryo_tv", "final_girl", "chainsaw_freak", "vampire", "scaredy_cat",
+      "frankenstein", "hill_person", "dhampir", "streamer", "ticketer", "regular_vampire",
+      "onryo_child", "horror_fanatic", "assimilator", "scare_house_employee", "miss_kitty",
+    ];
+    const house = document.getElementById("house");
+    path.forEach(([col, row], i) => {
+      const img = document.createElement("img");
+      img.className = "guest pixel";
+      img.src = `assets/characters/${cast[i % cast.length]}.gif`;
+      img.alt = "";
+      img.style.left = `${(col * TILE + 4) / W * 100}%`;
+      img.style.top = `${(row * TILE + 4 + 3) / H * 100}%`;
+      img.style.animationDelay = `${(i % 5) * -0.3}s`;
+      house.appendChild(img);
+    });
+
+    // Two random guests lean in from the edges, different each visit.
+    const others = cast.filter((id) => id !== "miss_kitty").sort(() => Math.random() - 0.5);
+    document.getElementById("leaner-left").src = `assets/characters/${others[0]}.gif`;
+    document.getElementById("leaner-right").src = `assets/characters/${others[1]}.gif`;
+  </script>
+</body>
+</html>
